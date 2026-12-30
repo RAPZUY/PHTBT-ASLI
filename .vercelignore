@@ -1,0 +1,10 @@
+node_modules
+tests
+tools
+legacy
+.git
+.gitignore
+.env.local
+.vercel
+asset/photo-strip
+package-lock.json
