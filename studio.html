@@ -154,6 +154,22 @@
                   </p>
                 </div>
 
+                <!-- photolive harus dinyalakan SEBELUM jepret: klip direkam saat sesi berjalan -->
+                <div id="photolive-box" class="mt-3 rounded-lg border-2 border-ink/15 p-3">
+                  <button id="photolive-toggle" class="flex min-h-14 w-full items-center justify-between" role="switch" aria-checked="false" type="button">
+                    <span class="text-left">
+                      <span class="block text-sm font-semibold">Photolive</span>
+                      <span class="block text-xs text-slateink">Foto bergerak ~1,5 detik, bisa diunduh jadi GIF di langkah 4.</span>
+                    </span>
+                    <span class="inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-ink/20 p-0.5 transition" data-knob>
+                      <span class="h-5 w-5 rounded-full bg-white shadow transition"></span>
+                    </span>
+                  </button>
+                  <p id="photolive-note" class="mt-2 text-xs text-slateink">
+                    Photolive mati. Foto tanpa klip akan tampil diam di GIF.
+                  </p>
+                </div>
+
                 <div class="mt-3">
                   <p class="text-sm font-semibold" id="timer-label">Timer</p>
                   <button id="open-timer" class="btn btn-ghost mt-2 w-full justify-between sm:hidden" type="button" aria-haspopup="dialog" aria-controls="sheet">
@@ -250,16 +266,9 @@
 
               <button id="download-png" class="btn btn-primary mt-3 w-full" type="button">Unduh foto (PNG)</button>
 
-              <div id="photolive-box" class="mt-3 rounded-lg border-2 border-ink/15 p-3">
-                <button id="photolive-toggle" class="flex min-h-14 w-full items-center justify-between" role="switch" aria-checked="false" type="button">
-                  <span class="text-left">
-                    <span class="block text-sm font-semibold">Photolive</span>
-                    <span class="block text-xs text-slateink">Foto bergerak ~1,5 detik, disimpan jadi GIF.</span>
-                  </span>
-                  <span class="inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-ink/20 p-0.5 transition" data-knob>
-                    <span class="h-5 w-5 rounded-full bg-white shadow transition"></span>
-                  </span>
-                </button>
+              <div id="gif-panel" class="mt-3 rounded-lg border-2 border-ink/15 p-3">
+                <p class="text-sm font-semibold">Photolive (GIF)</p>
+                <p id="gif-hint" class="mt-1 text-xs text-slateink"></p>
                 <div id="gif-controls" class="mt-3 hidden">
                   <div class="flex gap-2" role="group" aria-label="Ukuran GIF">
                     <button class="chip flex-1 justify-center" data-gif-size="normal" aria-pressed="true" type="button">Normal 600×1800</button>
@@ -278,10 +287,6 @@
                   <p id="gif-error" class="mt-2 hidden text-sm font-semibold text-danger" role="alert"></p>
                 </div>
               </div>
-
-              <p id="photolive-note" class="mt-2 text-xs text-slateink">
-                Photolive mati. Foto tanpa klip akan tampil diam di GIF.
-              </p>
 
               <div class="mt-4 flex gap-2">
                 <button id="again" class="btn btn-ghost flex-1" type="button">Foto lagi</button>

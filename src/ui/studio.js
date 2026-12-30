@@ -70,6 +70,7 @@ const el = {
   downloadPng: $('download-png'),
   photoliveToggle: $('photolive-toggle'),
   gifControls: $('gif-controls'),
+  gifHint: $('gif-hint'),
   gifProgressBox: $('gif-progress-box'),
   gifProgressBar: $('gif-progress-bar'),
   gifProgressText: $('gif-progress-text'),
@@ -1363,6 +1364,11 @@ function syncUI() {
 
   const showGif = state.photolive;
   el.gifControls.classList.toggle('hidden', !showGif);
+  el.gifHint.textContent = !showGif
+    ? 'Photolive mati. Nyalakan di langkah 2 sebelum jepret kalau mau GIF.'
+    : hasClips(state.photos)
+      ? 'Klip siap. Pilih ukuran lalu unduh.'
+      : 'Belum ada klip. Jepret ulang di langkah 2 dengan Photolive nyala.';
   el.photoliveNote.textContent = state.photolive
     ? 'Photolive nyala. Foto baru akan punya klip ~1,5 detik. Foto dari galeri dan foto lama tetap diam.'
     : 'Photolive mati. Foto tanpa klip akan tampil diam di GIF.';
