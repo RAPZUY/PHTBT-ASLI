@@ -24,17 +24,25 @@ Lalu buka `http://localhost:8080/index.html`.
 
 ## Deploy
 
-Situs statis, tanpa build di server: `css/app.css` hasil build ikut di-commit.
+Situs statis, tanpa server: `css/app.css` hasil build ikut di-commit.
 
 ```bash
-npm run css        # build ulang CSS kalau css/tailwind.css berubah
-git add -A && git commit -m "..." 
-vercel --prod      # deploy production
+npm run css                                    # build ulang CSS kalau css/tailwind.css berubah
+git add -A && git commit -m "feat: ..."        # Conventional Commits
+git push                                       # Vercel auto-deploy dari RAPZUY/PHTBT-ASLI
+node tests/verify-live.mjs https://phtbt.vercel.app   # cek hasilnya
 ```
 
+- Repo: `https://github.com/RAPZUY/PHTBT-ASLI` (branch `main`), terhubung ke project
+  Vercel `phtbt`. Push ke `main` = deploy production.
+- `css/app.css` di-commit, jadi build server tidak wajib. Kalau suatu saat Vercel
+  menjalankan build, pakai `npm run css` manual dulu.
 - `vercel.json` mengatur `cleanUrls` (`/studio` membuka `studio.html`) dan header
   `Permissions-Policy: camera=(self)` — tanpa header ini kamera bisa diblokir browser.
-- `.vercelignore` mengecualikan `tests/`, `tools/`, `legacy/`, `node_modules/`.
+  `installCommand` diberi `--ignore-scripts` supaya `playwright` tidak mengunduh
+  Chromium di server Vercel.
+- `.vercelignore` mengecualikan `tests/`, `tools/`, `legacy/`, `node_modules/`,
+  `css/tailwind.css` (sumber saja, bukan hasil build).
 - `asset/photo-strip/` sengaja TIDAK di-commit dan TIDAK di-deploy: isinya material pihak
   ketiga (foto kamera Polaroid bermerek + kolase Canva). Aplikasi tidak memakainya.
 - **Deployment Protection Vercel harus mati.** Kalau hidup (`ssoProtection`), semua URL
@@ -64,7 +72,7 @@ src/ui/studio.js        penghubung UI
 src/ui/overlay.js       satu mekanisme sheet (fokus, Esc, scroll lock, swipe handle)
 templates.json          daftar template (slot, base, overlay)
 asset/dev-templates/    hasil script
-asset/photo-strip/      strip Canva asli (TIDAK disentuh)
+asset/photo-strip/      strip Canva asli (lokal saja, tidak di-commit/deploy)
 tools/make_dev_templates.py
 vendor/gifenc.esm.js    gifenc 1.0.3 (MIT), dipin, tanpa CDN
 tests/                  Playwright + assert, kamera palsu

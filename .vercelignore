@@ -8,3 +8,4 @@ legacy
 .vercel
 asset/photo-strip
 package-lock.json
+css/tailwind.css
