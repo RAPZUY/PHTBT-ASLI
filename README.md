@@ -22,6 +22,25 @@ Lalu buka `http://localhost:8080/index.html`.
 - Kamera cuma jalan di HTTPS atau localhost.
 - Tes semua: `npm test` (Playwright + kamera palsu `--use-fake-device-for-media-stream`).
 
+## Deploy
+
+Situs statis, tanpa build di server: `css/app.css` hasil build ikut di-commit.
+
+```bash
+npm run css        # build ulang CSS kalau css/tailwind.css berubah
+git add -A && git commit -m "..." 
+vercel --prod      # deploy production
+```
+
+- `vercel.json` mengatur `cleanUrls` (`/studio` membuka `studio.html`) dan header
+  `Permissions-Policy: camera=(self)` — tanpa header ini kamera bisa diblokir browser.
+- `.vercelignore` mengecualikan `tests/`, `tools/`, `legacy/`, `node_modules/`.
+- `asset/photo-strip/` sengaja TIDAK di-commit dan TIDAK di-deploy: isinya material pihak
+  ketiga (foto kamera Polaroid bermerek + kolase Canva). Aplikasi tidak memakainya.
+- **Deployment Protection Vercel harus mati.** Kalau hidup (`ssoProtection`), semua URL
+  mengembalikan halaman login Vercel, bukan situs. Matikan dengan
+  `vercel project protection disable phtbt --sso`.
+
 ## Struktur
 
 ```
