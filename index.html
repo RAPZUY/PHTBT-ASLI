@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PHTBT — Foto strip ala photobooth, langsung dari browser</title>
+    <meta
+      name="description"
+      content="Bikin strip foto ala photobooth di browser. Tanpa aplikasi, tanpa akun. Fotomu diproses di perangkatmu dan tidak diupload ke mana pun."
+    />
+    <meta name="theme-color" content="#F6F1E7" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238B1426'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='%23F6F1E7'%3EP%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="min-h-svh">
+    <header class="sticky top-0 z-20 border-b-2 border-ink/10 bg-paper/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm">
+      <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4">
+        <a href="index.html" class="font-display text-xl font-extrabold tracking-tight">PHTBT</a>
+        <nav aria-label="Navigasi utama" class="hidden items-center gap-6 text-sm font-semibold md:flex">
+          <a href="#cara" class="hover:text-maroon">Cara kerja</a>
+          <a href="#fitur" class="hover:text-maroon">Fitur</a>
+          <a href="#tanya" class="hover:text-maroon">Pertanyaan</a>
+        </nav>
+        <a href="studio.html" class="btn btn-primary px-3 text-sm">Mulai foto</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="relative overflow-hidden" aria-labelledby="hero-title">
+        <div class="halftone pointer-events-none absolute inset-0 opacity-[0.07]" aria-hidden="true"></div>
+        <div class="relative mx-auto grid max-w-6xl gap-10 px-4 pb-16 pt-12 md:grid-cols-2 md:items-center md:pt-20">
+          <div>
+            <p class="inline-flex items-center gap-2 rounded-full border-2 border-ink/20 bg-white px-3 py-1 text-xs font-bold uppercase tracking-widest">
+              100% di browser
+            </p>
+            <h1 id="hero-title" class="mt-4 text-5xl font-extrabold leading-[0.95] md:text-7xl">
+              Foto strip ala<br />photobooth.<br />
+              <span class="text-maroon">Langsung dari browser.</span>
+            </h1>
+            <p class="mt-5 max-w-md text-lg text-slateink">
+              Tanpa aplikasi, tanpa akun. Fotomu diproses di perangkatmu dan tidak diupload ke mana pun.
+            </p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a href="studio.html" class="btn btn-primary px-6">
+                Mulai foto
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+              <a href="#galeri" class="btn btn-secondary px-6">Lihat strip</a>
+            </div>
+            <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-slateink">
+              <li class="flex items-center gap-1.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E6B45" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                Tanpa upload
+              </li>
+              <li class="flex items-center gap-1.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E6B45" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                Tanpa akun
+              </li>
+              <li class="flex items-center gap-1.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E6B45" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                Gratis
+              </li>
+            </ul>
+          </div>
+
+          <!-- tumpukan strip -->
+          <div class="relative mx-auto w-full max-w-sm" aria-hidden="true">
+            <div class="relative h-[430px]">
+              <div class="absolute left-2 top-10 w-[150px] -rotate-[9deg] overflow-hidden rounded-md border-2 border-ink bg-white p-2 shadow-sticker">
+                <img src="asset/dev-templates/dev-polaroid.png" alt="" class="w-full" />
+              </div>
+              <div class="absolute left-1/2 top-0 w-[170px] -translate-x-1/2 rotate-[3deg] overflow-hidden rounded-md border-2 border-ink bg-white p-2 shadow-sticker">
+                <img src="asset/dev-templates/dev-film.png" alt="" class="w-full" />
+              </div>
+              <div class="absolute right-0 top-16 w-[145px] rotate-[12deg] overflow-hidden rounded-md border-2 border-ink bg-white p-2 shadow-sticker">
+                <img src="asset/dev-templates/dev-polaroid.png" alt="" class="w-full" />
+              </div>
+            </div>
+            <span class="tape left-1/2 top-0 -translate-x-1/2 -rotate-3"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARA KERJA -->
+      <section id="cara" class="border-y-2 border-ink/10 bg-white/60" aria-labelledby="cara-title">
+        <div class="mx-auto max-w-6xl px-4 py-14">
+          <h2 id="cara-title" class="text-4xl font-extrabold">Tiga langkah, selesai.</h2>
+          <ol class="mt-8 grid gap-6 md:grid-cols-3">
+            <li class="relative">
+              <span class="font-display text-4xl font-extrabold text-maroon">01</span>
+              <h3 class="mt-2 text-lg font-bold">Izinkan kamera, pilih strip</h3>
+              <p class="mt-1 text-slateink">Pilih template film atau polaroid. Kamera baru nyala setelah kamu klik izinkan.</p>
+            </li>
+            <li class="relative">
+              <span class="font-display text-4xl font-extrabold text-maroon">02</span>
+              <h3 class="mt-2 text-lg font-bold">Jepret tiga foto</h3>
+              <p class="mt-1 text-slateink">Pakai timer biar sempat pose. Nggak suka hasilnya? Ulang satu slot saja.</p>
+            </li>
+            <li class="relative">
+              <span class="font-display text-4xl font-extrabold text-maroon">03</span>
+              <h3 class="mt-2 text-lg font-bold">Hias, lalu unduh</h3>
+              <p class="mt-1 text-slateink">Tambah filter dan stiker emoji, lalu simpan PNG atau Photolive GIF.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- FITUR -->
+      <section id="fitur" class="mx-auto max-w-6xl px-4 py-14" aria-labelledby="fitur-title">
+        <h2 id="fitur-title" class="text-4xl font-extrabold">Yang bikin beda</h2>
+        <div class="mt-8 grid gap-4 md:grid-cols-2">
+          <article class="card p-5 shadow-sticker-sm">
+            <h3 class="text-lg font-bold">Photolive</h3>
+            <p class="mt-1 text-slateink">
+              Tiap foto menyimpan klip ~1,5 detik, digabung jadi GIF bergerak. Semua slot jalan bersamaan.
+            </p>
+          </article>
+          <article class="card p-5 shadow-sticker-sm">
+            <h3 class="text-lg font-bold">Filter</h3>
+            <p class="mt-1 text-slateink">Delapan rasa: dari Hitam Putih sampai Vivid. Preview dan hasil unduhan sama.</p>
+          </article>
+          <article class="card p-5 shadow-sticker-sm">
+            <h3 class="text-lg font-bold">Stiker emoji</h3>
+            <p class="mt-1 text-slateink">Tempel emoji di mana saja, atur besar dan putarnya. Ikut tergambar di PNG dan GIF.</p>
+          </article>
+          <article class="card p-5 shadow-sticker-sm">
+            <h3 class="text-lg font-bold">Mirror</h3>
+            <p class="mt-1 text-slateink">Default mati. Kalau dinyalakan, preview dan file ikut terbalik, konsisten.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- GALERI -->
+      <section id="galeri" class="border-y-2 border-ink/10 bg-navy py-14 text-paper" aria-labelledby="galeri-title">
+        <div class="mx-auto max-w-6xl px-4">
+          <h2 id="galeri-title" class="text-4xl font-extrabold">Contoh strip</h2>
+          <p class="mt-2 max-w-xl text-paper/70">
+            Ini dua template percobaan yang dipakai sekarang. Slot fotonya masih kosong, jadi bayangkan
+            wajahmu di situ.
+          </p>
+          <div class="mt-8 grid gap-6 sm:grid-cols-2">
+            <figure class="rounded-2xl border-2 border-paper/20 bg-paper p-4">
+              <img src="asset/dev-templates/dev-film.png" alt="Template strip film dengan perforasi di kiri dan kanan, tiga slot foto kotak." class="mx-auto h-72 w-auto" />
+              <figcaption class="mt-3 text-center text-sm font-semibold text-ink">Film Gulung · 3 slot kotak</figcaption>
+            </figure>
+            <figure class="rounded-2xl border-2 border-paper/20 bg-paper p-4">
+              <img src="asset/dev-templates/dev-polaroid.png" alt="Template polaroid navy dengan bingkai maroon, tiga slot foto landscape." class="mx-auto h-72 w-auto" />
+              <figcaption class="mt-3 text-center text-sm font-semibold text-ink">Polaroid Klasik · 3 slot landscape</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="tanya" class="mx-auto max-w-3xl px-4 py-14" aria-labelledby="tanya-title">
+        <h2 id="tanya-title" class="text-4xl font-extrabold">Pertanyaan yang sering muncul</h2>
+        <div class="mt-6 space-y-3">
+          <details class="card p-4" open>
+            <summary class="cursor-pointer font-bold">Fotoku diupload ke server?</summary>
+            <p class="mt-2 text-slateink">
+              Nggak. Semua proses jalan di browser kamu. Nggak ada backend, nggak ada akun, nggak ada
+              database. Tutup tab, hilang semua.
+            </p>
+          </details>
+          <details class="card p-4">
+            <summary class="cursor-pointer font-bold">Kenapa kamera wajib diizinkan?</summary>
+            <p class="mt-2 text-slateink">
+              Photobooth tanpa kamera ya bukan photobooth. Karena itu jalur galeri juga terkunci sampai
+              izin kamera diberikan.
+            </p>
+          </details>
+          <details class="card p-4">
+            <summary class="cursor-pointer font-bold">Kamera nggak muncul, gimana?</summary>
+            <p class="mt-2 text-slateink">
+              Klik ikon gembok di kiri alamat website, ubah izin Kamera jadi "Izinkan", lalu tekan Coba
+              lagi. Pastikan juga halaman dibuka lewat https atau localhost, karena browser memblokir
+              kamera di koneksi biasa.
+            </p>
+          </details>
+          <details class="card p-4">
+            <summary class="cursor-pointer font-bold">Bisa dipakai di iPhone?</summary>
+            <p class="mt-2 text-slateink">
+              Seharusnya bisa di Safari iOS 15 ke atas. File HEIC dari galeri iPhone sering ditolak
+              browser; ubah dulu ke JPG atau pakai kamera langsung.
+            </p>
+          </details>
+          <details class="card p-4">
+            <summary class="cursor-pointer font-bold">Kenapa Photolive cuma 1,5 detik?</summary>
+            <p class="mt-2 text-slateink">
+              Supaya GIF-nya nggak jadi puluhan megabyte. Klip diambil dari ring buffer yang berhenti
+              tepat saat tombol jepret ditekan.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="mx-auto max-w-4xl px-4 pb-16">
+        <div class="card relative overflow-hidden bg-maroon p-8 text-center text-paper shadow-sticker">
+          <div class="halftone pointer-events-none absolute inset-0 opacity-10" aria-hidden="true"></div>
+          <h2 class="relative text-4xl font-extrabold">Siap difoto?</h2>
+          <p class="relative mt-2 text-paper/80">Sekali klik, kamera nyala. Nggak perlu daftar apa pun.</p>
+          <a href="studio.html" class="btn relative mt-6 bg-paper px-6 text-ink">Mulai foto sekarang</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t-2 border-ink/10 py-8">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-sm text-slateink sm:flex-row">
+        <p>PHTBT · dibuat untuk senang-senang. Foto tetap milikmu.</p>
+        <p>
+          Font Bricolage Grotesque &amp; Instrument Sans (OFL). Ikon Lucide (ISC).
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
