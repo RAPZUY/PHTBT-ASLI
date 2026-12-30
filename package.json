@@ -1,0 +1,19 @@
+{
+  "name": "phtbt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Photobooth strip 100% di browser. Tanpa upload, tanpa akun.",
+  "scripts": {
+    "dev": "python -m http.server 8080",
+    "css": "tailwindcss -i css/tailwind.css -o css/app.css --minify",
+    "css:watch": "tailwindcss -i css/tailwind.css -o css/app.css --watch",
+    "templates": "python tools/make_dev_templates.py",
+    "test": "node tests/run.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "playwright": "^1.66.1",
+    "tailwindcss": "^4.3.5"
+  }
+}

@@ -1,0 +1,20 @@
+# dependencies & tooling
+node_modules/
+.vercel/
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# hasil tes (screenshot/gif bukti) - dibuat ulang oleh `npm test`
+tests/artifacts/
+
+# aset strip referensi: TIDAK dipakai aplikasi dan berisi material pihak ketiga
+# (foto kamera Polaroid bermerek, kolase Canva). Jangan di-commit / di-deploy
+# sampai pemilik menyatakan punya hak pakai.
+asset/photo-strip/

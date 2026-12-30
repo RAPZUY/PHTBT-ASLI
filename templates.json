@@ -1,0 +1,62 @@
+{
+  "templates": [
+    {
+      "id": "dev-film",
+      "name": "Film Gulung",
+      "family": "film",
+      "width": 600,
+      "height": 1800,
+      "overlay": "asset/dev-templates/dev-film.png",
+      "slots": [
+        {
+          "x": 125,
+          "y": 300,
+          "w": 350,
+          "h": 350
+        },
+        {
+          "x": 125,
+          "y": 725,
+          "w": 350,
+          "h": 350
+        },
+        {
+          "x": 125,
+          "y": 1150,
+          "w": 350,
+          "h": 350
+        }
+      ],
+      "devOnly": true
+    },
+    {
+      "id": "dev-polaroid",
+      "name": "Polaroid Klasik",
+      "family": "polaroid",
+      "width": 600,
+      "height": 1800,
+      "overlay": "asset/dev-templates/dev-polaroid.png",
+      "slots": [
+        {
+          "x": 115,
+          "y": 527,
+          "w": 370,
+          "h": 238
+        },
+        {
+          "x": 115,
+          "y": 793,
+          "w": 370,
+          "h": 238
+        },
+        {
+          "x": 115,
+          "y": 1059,
+          "w": 370,
+          "h": 238
+        }
+      ],
+      "devOnly": true
+    }
+  ]
+}
