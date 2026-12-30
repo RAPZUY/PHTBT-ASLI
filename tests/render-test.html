@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>render test harness</title>
+    <style>
+      body { font: 14px monospace; background: #eee; margin: 0; padding: 16px; }
+      canvas { border: 1px solid #000; max-width: 100%; }
+    </style>
+  </head>
+  <body>
+    <canvas id="out" width="600" height="1800"></canvas>
+    <script type="module">
+      import { renderStrip } from '../src/render.js';
+      import { FILTERS } from '../src/filters.js';
+
+      // Gambar uji asimetris: kiri merah, kanan biru, plus panah ke kiri.
+      function makeSource(w = 600, h = 600) {
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const x = c.getContext('2d');
+        x.fillStyle = '#ff0000';
+        x.fillRect(0, 0, w / 2, h);
+        x.fillStyle = '#0000ff';
+        x.fillRect(w / 2, 0, w / 2, h);
+        x.fillStyle = '#ffffff';
+        x.beginPath();
+        x.moveTo(w * 0.12, h * 0.5);
+        x.lineTo(w * 0.3, h * 0.36);
+        x.lineTo(w * 0.3, h * 0.64);
+        x.closePath();
+        x.fill();
+        return c;
+      }
+
+      const tpl = {
+        id: 'test',
+        width: 600,
+        height: 1800,
+        slots: [
+          { x: 125, y: 300, w: 350, h: 350 },
+          { x: 125, y: 725, w: 350, h: 350 },
+          { x: 125, y: 1150, w: 350, h: 350 },
+        ],
+      };
+
+      const src = makeSource();
+      const photos = [src, src, src].map((c) => ({ image: c, source: 'camera' }));
+
+      window.__t = { renderStrip, FILTERS, tpl, photos, src };
+
+      window.renderIt = (opts) => {
+        const cv = document.getElementById('out');
+        const ctx = cv.getContext('2d');
+        renderStrip(ctx, tpl, photos, [], { scale: 1, assets: {}, ...opts });
+        return cv.toDataURL();
+      };
+
+      window.pixel = (x, y) => {
+        const ctx = document.getElementById('out').getContext('2d');
+        return Array.from(ctx.getImageData(x, y, 1, 1).data);
+      };
+
+      // cek label dekorasi di atas foto: slot film punya pita maroon yang
+      // menimpa bagian atas slot (y=262..292 ada di luar slot, jadi pakai
+      // overlay template asli untuk validasi berikutnya).
+      window.ready = true;
+    </script>
+  </body>
+</html>
