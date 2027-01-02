@@ -29,7 +29,7 @@ await page.click('#gate-btn');
 await page.waitForFunction(() => !document.getElementById('studio').classList.contains('hidden'), null, { timeout: 20000 });
 
 // ganti ke polaroid
-await page.click('#template-grid button:nth-child(2)');
+await page.click('#template-grid [data-tpl-id="dev-polaroid"]');
 await page.waitForTimeout(500);
 const tplState = await page.evaluate(async () => {
   const m = await import('/src/state.js');
@@ -76,7 +76,7 @@ const corners = await page.evaluate(async () => {
 check('cover landscape: 4 sudut slot terisi', corners.every((p) => p[3] === 255), JSON.stringify(corners));
 
 // ganti template saat sudah ada foto -> foto MENTAH tetap dipakai, hanya crop menyesuaikan
-await page.click('#template-grid button:nth-child(1)');
+await page.click('#template-grid [data-tpl-id="dev-film"]');
 await page.waitForTimeout(400);
 const kept = await page.evaluate(async () => {
   const m = await import('/src/state.js');

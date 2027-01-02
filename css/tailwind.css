@@ -154,6 +154,8 @@
   .rail {
     display: flex;
     gap: 0.5rem;
+    /* rail berisi banyak kartu: min-width 0 supaya tidak meledakkan lebar grid di HP */
+    min-width: 0;
     overflow-x: auto;
     overflow-y: hidden;
     scroll-snap-type: x proximity;

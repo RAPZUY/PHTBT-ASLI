@@ -378,9 +378,18 @@ const browser = await launch();
     renderSlotOnly(one.getContext('2d'), tpl, m.state.photos[0], slot, opts);
     const a = one.getContext('2d').getImageData(0, 0, one.width, one.height).data;
     const b = full.getContext('2d').getImageData(slot.x, slot.y, slot.w, slot.h).data;
+    // dekorasi overlay yang menimpa tepi slot memang beda: tinjauan slot hanya foto.
+    const ov = createCanvas({ width: slot.w, height: slot.h }, 1).getContext('2d');
+    if (assets.overlay) ov.drawImage(assets.overlay, -slot.x, -slot.y);
+    const o = ov.getImageData(0, 0, slot.w, slot.h).data;
     let diff = 0;
-    for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) > 8) diff++;
-    return { diff, total: a.length / 4 };
+    let total = 0;
+    for (let i = 0; i < a.length; i += 4) {
+      if (o[i + 3] > 16) continue; // piksel yang tertutup dekorasi dilewati
+      total++;
+      if (Math.abs(a[i] - b[i]) > 8) diff++;
+    }
+    return { diff, total };
   });
   // beda kecil di tepi: ctx.filter melebar sedikit beda karena clip berbeda konteks
   check('per foto: potongan slot identik dengan strip penuh (mirror + filter sama)', slotMatch.diff < slotMatch.total * 0.03, `${slotMatch.diff}/${slotMatch.total} beda`);

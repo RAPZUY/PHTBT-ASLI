@@ -1,6 +1,146 @@
 {
   "templates": [
     {
+      "id": "kraft",
+      "name": "Kertas Kraft",
+      "family": "kraft",
+      "width": 600,
+      "height": 1800,
+      "overlay": "asset/templates/kraft.png",
+      "slots": [
+        {
+          "x": 110,
+          "y": 260,
+          "w": 380,
+          "h": 380
+        },
+        {
+          "x": 110,
+          "y": 700,
+          "w": 380,
+          "h": 380
+        },
+        {
+          "x": 110,
+          "y": 1140,
+          "w": 380,
+          "h": 380
+        }
+      ]
+    },
+    {
+      "id": "karcis",
+      "name": "Karcis Retro",
+      "family": "tiket",
+      "width": 600,
+      "height": 1800,
+      "overlay": "asset/templates/karcis.png",
+      "slots": [
+        {
+          "x": 90,
+          "y": 400,
+          "w": 420,
+          "h": 300
+        },
+        {
+          "x": 90,
+          "y": 780,
+          "w": 420,
+          "h": 300
+        },
+        {
+          "x": 90,
+          "y": 1160,
+          "w": 420,
+          "h": 300
+        }
+      ]
+    },
+    {
+      "id": "pastel",
+      "name": "Awan Pastel",
+      "family": "pastel",
+      "width": 600,
+      "height": 1800,
+      "overlay": "asset/templates/pastel.png",
+      "slots": [
+        {
+          "x": 100,
+          "y": 300,
+          "w": 400,
+          "h": 400
+        },
+        {
+          "x": 100,
+          "y": 740,
+          "w": 400,
+          "h": 400
+        },
+        {
+          "x": 100,
+          "y": 1180,
+          "w": 400,
+          "h": 400
+        }
+      ]
+    },
+    {
+      "id": "noir",
+      "name": "Noir Klasik",
+      "family": "noir",
+      "width": 600,
+      "height": 1800,
+      "overlay": "asset/templates/noir.png",
+      "slots": [
+        {
+          "x": 130,
+          "y": 180,
+          "w": 340,
+          "h": 430
+        },
+        {
+          "x": 130,
+          "y": 640,
+          "w": 340,
+          "h": 430
+        },
+        {
+          "x": 130,
+          "y": 1100,
+          "w": 340,
+          "h": 430
+        }
+      ]
+    },
+    {
+      "id": "y2k",
+      "name": "Kotak Y2K",
+      "family": "y2k",
+      "width": 600,
+      "height": 1800,
+      "overlay": "asset/templates/y2k.png",
+      "slots": [
+        {
+          "x": 110,
+          "y": 280,
+          "w": 380,
+          "h": 380
+        },
+        {
+          "x": 110,
+          "y": 720,
+          "w": 380,
+          "h": 380
+        },
+        {
+          "x": 110,
+          "y": 1160,
+          "w": 380,
+          "h": 380
+        }
+      ]
+    },
+    {
       "id": "dev-film",
       "name": "Film Gulung",
       "family": "film",

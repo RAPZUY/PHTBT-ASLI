@@ -57,7 +57,7 @@ const sampleSlot = () => {
   await page.click('#gate-btn');
   await page.waitForFunction(() => !document.getElementById('studio').classList.contains('hidden'), null, { timeout: 20000 });
   check('gerbang: studio muncul setelah izin diberikan', true);
-  check('bukti: templates.json memuat 2 template', (await page.$$('#template-grid button')).length === 2);
+  check('bukti: templates.json memuat 7 template', (await page.$$('#template-grid button')).length === 7);
 
   // ---------- 2. sesi 3 foto (timer langsung) ----------
   await page.click('#timer-group button:first-child');

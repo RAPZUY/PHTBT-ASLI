@@ -251,6 +251,7 @@ function buildTemplateGrid() {
     const active = tpl.id === state.templateId;
     btn.type = 'button';
     btn.className = `pick w-28 ${active ? 'border-maroon font-bold' : ''}`;
+    btn.dataset.tplId = tpl.id;
     btn.setAttribute('role', 'radio');
     btn.setAttribute('aria-checked', String(active));
     btn.tabIndex = active ? 0 : -1;

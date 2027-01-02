@@ -7,6 +7,7 @@ const files = [
   'tests/gif.test.mjs',
   'tests/a11y.test.mjs',
   'tests/studio.test.mjs',
+  'tests/templates-new.test.mjs',
   'tests/section13.test.mjs',
   'tests/assets.test.mjs',
   'tests/case-sensitivity.test.mjs',
